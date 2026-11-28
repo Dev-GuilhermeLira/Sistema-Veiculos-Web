@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments/layout :: head('Buscar por placa')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="conteudo">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <h1>Buscar por placa</h1>
+    <p class="subtitulo" th:if="${#strings.isEmpty(termo)}">Digite uma placa no campo de busca do menu.</p>
+    <p class="subtitulo" th:unless="${#strings.isEmpty(termo)}">
+        Resultados para <strong th:text="${termo}"></strong>
+    </p>
+
+    <section class="cartao" th:unless="${#strings.isEmpty(termo)}">
+        <h2><span class="etiqueta passeio">Passeio</span></h2>
+        <p class="vazio" th:if="${#lists.isEmpty(passeios)}">Nenhum veículo de passeio encontrado.</p>
+        <div class="tabela-wrap" th:unless="${#lists.isEmpty(passeios)}">
+            <table>
+                <thead>
+                <tr><th>Placa</th><th>Marca</th><th>Modelo</th><th>Cor</th><th>Ações</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="v : ${passeios}">
+                    <td th:text="${v.placa}"></td>
+                    <td th:text="${v.marca}"></td>
+                    <td th:text="${v.modelo}"></td>
+                    <td th:text="${v.cor}"></td>
+                    <td class="acoes">
+                        <a class="botao pequeno secundario" th:href="@{/passeio/{p}(p=${v.placa})}">Detalhes</a>
+                        <a class="botao pequeno" th:href="@{/passeio/{p}/editar(p=${v.placa})}">Editar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="cartao" th:unless="${#strings.isEmpty(termo)}">
+        <h2><span class="etiqueta carga">Carga</span></h2>
+        <p class="vazio" th:if="${#lists.isEmpty(cargas)}">Nenhum veículo de carga encontrado.</p>
+        <div class="tabela-wrap" th:unless="${#lists.isEmpty(cargas)}">
+            <table>
+                <thead>
+                <tr><th>Placa</th><th>Marca</th><th>Modelo</th><th>Cor</th><th>Ações</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="v : ${cargas}">
+                    <td th:text="${v.placa}"></td>
+                    <td th:text="${v.marca}"></td>
+                    <td th:text="${v.modelo}"></td>
+                    <td th:text="${v.cor}"></td>
+                    <td class="acoes">
+                        <a class="botao pequeno secundario" th:href="@{/carga/{p}(p=${v.placa})}">Detalhes</a>
+                        <a class="botao pequeno" th:href="@{/carga/{p}/editar(p=${v.placa})}">Editar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

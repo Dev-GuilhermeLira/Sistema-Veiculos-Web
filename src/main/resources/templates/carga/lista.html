@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments/layout :: head('Veículos de carga')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="conteudo">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <div class="titulo-pagina">
+        <h1>Veículos de carga</h1>
+        <a class="botao" th:href="@{/carga/novo}">+ Cadastrar</a>
+    </div>
+
+    <section class="cartao">
+        <p class="vazio" th:if="${#lists.isEmpty(veiculos)}">Nenhum veículo de carga cadastrado.</p>
+
+        <div class="tabela-wrap" th:unless="${#lists.isEmpty(veiculos)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Placa</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Cor</th>
+                    <th>Veloc. máx.</th>
+                    <th>Carga máx.</th>
+                    <th>Tara</th>
+                    <th>Ações</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="v : ${veiculos}">
+                    <td><strong th:text="${v.placa}"></strong></td>
+                    <td th:text="${v.marca}"></td>
+                    <td th:text="${v.modelo}"></td>
+                    <td th:text="${v.cor}"></td>
+                    <td th:text="${#numbers.formatDecimal(v.velocMax, 1, 'POINT', 1, 'COMMA')} + ' km/h'"></td>
+                    <td th:text="${v.cargaMax} + ' kg'"></td>
+                    <td th:text="${v.tara} + ' kg'"></td>
+                    <td class="acoes">
+                        <a class="botao pequeno secundario" th:href="@{/carga/{p}(p=${v.placa})}">Detalhes</a>
+                        <a class="botao pequeno" th:href="@{/carga/{p}/editar(p=${v.placa})}">Editar</a>
+                        <form th:action="@{/carga/{p}/excluir(p=${v.placa})}" method="post"
+                              th:attr="data-placa=${v.placa}"
+                              onsubmit="return confirm('Excluir o veículo ' + this.dataset.placa + '?');">
+                            <button type="submit" class="botao pequeno perigo">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

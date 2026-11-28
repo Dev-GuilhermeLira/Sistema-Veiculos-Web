@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' | Sistema de Veículos'">Sistema de Veículos</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+
+<header class="topo" th:fragment="navbar">
+    <div class="topo-conteudo">
+        <a class="marca" th:href="@{/}">Sistema de Veículos</a>
+
+        <nav class="menu">
+            <a class="menu-link" th:href="@{/}">Início</a>
+
+            <div class="menu-item">
+                <span class="menu-link" tabindex="0">Passeio &#9662;</span>
+                <div class="submenu">
+                    <a th:href="@{/passeio}">Listar</a>
+                    <a th:href="@{/passeio/novo}">Cadastrar</a>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <span class="menu-link" tabindex="0">Carga &#9662;</span>
+                <div class="submenu">
+                    <a th:href="@{/carga}">Listar</a>
+                    <a th:href="@{/carga/novo}">Cadastrar</a>
+                </div>
+            </div>
+        </nav>
+
+        <form class="busca" th:action="@{/buscar}" method="get">
+            <input type="text" name="placa" placeholder="Buscar por placa" maxlength="10">
+            <button type="submit">Buscar</button>
+        </form>
+    </div>
+</header>
+
+<div th:fragment="mensagens">
+    <div class="alerta sucesso" th:if="${sucesso}" th:text="${sucesso}"></div>
+    <div class="alerta aviso" th:if="${aviso}" th:text="${aviso}"></div>
+    <div class="alerta erro" th:if="${erro}" th:text="${erro}"></div>
+</div>
+
+<footer class="rodape" th:fragment="rodape">
+    © Sistema de Gestão de Veículos. Todos os direitos reservados
+</footer>
+
+</body>
+</html>

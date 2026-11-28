@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head th:replace="~{fragments/layout :: head(${modoEdicao} ? 'Editar veículo de carga' : 'Cadastrar veículo de carga')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="conteudo">
+    <div th:replace="~{fragments/layout :: mensagens}"></div>
+
+    <h1 th:text="${modoEdicao} ? 'Editar veículo de carga' : 'Cadastrar veículo de carga'">Veículo de carga</h1>
+
+    <section class="cartao">
+        <form class="formulario" method="post" th:object="${veiculo}"
+              th:action="${modoEdicao} ? @{/carga/{p}/atualizar(p=${veiculo.placa})} : @{/carga/salvar}">
+
+            <h2>Dados do veículo</h2>
+            <div class="campos">
+                <label>Placa
+                    <input type="text" th:field="*{placa}" maxlength="10" required th:readonly="${modoEdicao}"
+                           th:classappend="${modoEdicao} ? 'somente-leitura' : ''">
+                </label>
+                <label>Marca
+                    <input type="text" th:field="*{marca}" maxlength="50" required>
+                </label>
+                <label>Modelo
+                    <input type="text" th:field="*{modelo}" maxlength="50" required>
+                </label>
+                <label>Cor
+                    <input type="text" th:field="*{cor}" maxlength="50" required>
+                </label>
+                <label>Velocidade máxima (km/h)
+                    <input type="number" step="any" min="1" th:field="*{velocMax}" required>
+                    <small>Entre 80 e 110. Fora desse limite, será ajustada para 90 km/h.</small>
+                </label>
+                <label>Quantidade de rodas
+                    <input type="number" min="1" th:field="*{qtdRodas}" required>
+                </label>
+                <label>Carga máxima (kg)
+                    <input type="number" min="0" th:field="*{cargaMax}" required>
+                </label>
+                <label>Tara (kg)
+                    <input type="number" min="0" th:field="*{tara}" required>
+                </label>
+            </div>
+
+            <h2>Motor</h2>
+            <div class="campos">
+                <label>Quantidade de pistões
+                    <input type="number" min="1" th:field="*{motor.qtdPist}" required>
+                </label>
+                <label>Potência (Cv)
+                    <input type="number" min="1" th:field="*{motor.potencia}" required>
+                </label>
+            </div>
+
+            <div class="botoes">
+                <button type="submit" class="botao">Salvar</button>
+                <a class="botao secundario" th:href="@{/carga}">Cancelar</a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: rodape}"></footer>
+</body>
+</html>

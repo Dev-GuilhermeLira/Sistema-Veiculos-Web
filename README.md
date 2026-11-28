@@ -37,7 +37,7 @@ O projeto nasceu de um sistema de console em Java (menu no terminal, dados em li
 ## Estrutura do projeto
 
 ```
-src/main/java/posutfpr/atv08_collections/
+src/main/java/sistemaVeiculos/
 ├── Veiculo.java                  # classe abstrata (@MappedSuperclass)
 ├── Passeio.java                  # entidade -> tabela veiculo_passeio
 ├── Carga.java                    # entidade -> tabela veiculo_carga
@@ -133,4 +133,6 @@ Depois, acesse: **http://localhost:8080**
 
 ## Autor
 
-Projeto acadêmico desenvolvido para o curso do SENAI.
+**Guilherme Lira**
+
+[![GitHub](https://img.shields.io/badge/GitHub-Dev--GuilhermeLira-181717?style=flat&logo=github)](https://github.com/Dev-GuilhermeLira)
